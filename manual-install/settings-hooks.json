@@ -1,0 +1,59 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$HOME/.claude/session-continuity/hooks/continuity_hooks.py\" SessionStart || python3 \"$HOME/.claude/session-continuity/hooks/continuity_hooks.py\" SessionStart || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$HOME/.claude/session-continuity/hooks/continuity_hooks.py\" UserPromptSubmit || python3 \"$HOME/.claude/session-continuity/hooks/continuity_hooks.py\" UserPromptSubmit || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptExpansion": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$HOME/.claude/session-continuity/hooks/continuity_hooks.py\" UserPromptExpansion || python3 \"$HOME/.claude/session-continuity/hooks/continuity_hooks.py\" UserPromptExpansion || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$HOME/.claude/session-continuity/hooks/continuity_hooks.py\" PreCompact || python3 \"$HOME/.claude/session-continuity/hooks/continuity_hooks.py\" PreCompact || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$HOME/.claude/session-continuity/hooks/continuity_hooks.py\" PostCompact || python3 \"$HOME/.claude/session-continuity/hooks/continuity_hooks.py\" PostCompact || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

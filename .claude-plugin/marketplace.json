@@ -1,0 +1,16 @@
+{
+  "name": "session-continuity-local",
+  "owner": {
+    "name": "local"
+  },
+  "metadata": {
+    "description": "A one-plugin local marketplace, so session-continuity can be installed from this folder."
+  },
+  "plugins": [
+    {
+      "name": "session-continuity",
+      "source": "./plugin",
+      "description": "Hand work off to a fresh session instead of compacting (/handoff, /pickup, and supporting hooks)."
+    }
+  ]
+}

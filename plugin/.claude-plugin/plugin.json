@@ -1,0 +1,5 @@
+{
+  "name": "session-continuity",
+  "description": "Hand work off to a fresh session instead of compacting: /handoff saves the session's state to files, /pickup rebuilds from them, and hooks show new sessions the work in progress, suggest a handoff as the context fills, and hold a compaction once when nothing has been saved.",
+  "version": "0.8.0"
+}
