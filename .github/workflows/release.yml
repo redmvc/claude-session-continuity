@@ -1,0 +1,38 @@
+name: Release
+
+# Runs when a tag made by `claude plugin tag` is pushed, and publishes a GitHub
+# release whose notes are that version's section of CHANGELOG.md.
+
+on:
+  push:
+    tags: ["session-continuity--v*"]
+
+jobs:
+  test:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/test.yml
+
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the tag against plugin.json
+        run: test "$TAG" = "session-continuity--v$(jq -r .version plugin/.claude-plugin/plugin.json)"
+      - name: Take the release notes from the changelog
+        run: |
+          version="${TAG#session-continuity--v}"
+          awk -v heading="## [$version]" '
+            /^## / { inside = (index($0, heading) == 1); next }
+            /^\[[^]]*\]: / { next }
+            inside
+          ' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md
+      - name: Publish the release
+        run: gh release create "$TAG" --verify-tag --title "${TAG#session-continuity--}" --notes-file notes.md
