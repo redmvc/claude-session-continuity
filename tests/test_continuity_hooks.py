@@ -6,7 +6,7 @@ on argv, payload on stdin), against a temporary folder, so nothing under the
 real ~/.claude is read or written. Time-dependent gate cases are set up by
 writing crafted event logs directly.
 
-Usage: python test_continuity_hooks.py     (python3 on macOS and Linux)
+Usage: python tests/test_continuity_hooks.py     (python3 on macOS and Linux)
 """
 
 import json
@@ -17,8 +17,10 @@ import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-HOOK = os.path.join(HERE, "continuity_hooks.py")
-sys.path.insert(0, HERE)
+HOOKS_DIR = os.path.join(os.path.dirname(HERE), "plugin", "hooks")
+HOOK = os.path.join(HOOKS_DIR, "continuity_hooks.py")
+sys.path.insert(0, HOOKS_DIR)
+sys.dont_write_bytecode = True  # keep __pycache__ out of the plugin folder
 import continuity_hooks  # noqa: E402  (for project_key only)
 
 failures = []
