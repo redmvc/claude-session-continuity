@@ -106,6 +106,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the repository layout, the tests and 
 
 ## Credits and licence
 
-Adapted from session-continuity 0.6.4 by Glenn Willen ([@gwillen](https://github.com/gwillen)), which is where the handoff and pickup commands, the worklogs and the compaction hold come from. The two files in `optional/` are adapted from notes Glenn wrote as well.
+Adapted from session-continuity 0.6.4 by Glenn Willen ([@gwillen](https://github.com/gwillen)), which is where the handoff and pickup commands, the worklogs and the compaction hold come from. The two files in `optional/` are adapted from notes in the same original set.
+
+Both versions were written largely by Claude: the original working with Glenn, and this adaptation working with Red Magnos.
 
 Released under the [MIT licence](LICENSE).
