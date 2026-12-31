@@ -40,4 +40,4 @@ First version published on GitHub. The skills and the hook script are the same a
 
 ## [0.7.0] - 2026-12-11
 
-First version of this adaptation, based on session-continuity 0.6.4 by Glenn Willen.
+First version of this adaptation, based on session-continuity 0.6.4 by Glenn Willen ([@gwillen](https://github.com/gwillen)).
