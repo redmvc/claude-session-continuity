@@ -8,6 +8,7 @@ Bug reports and suggestions are welcome as [issues](https://github.com/redmvc/cl
 .claude-plugin/marketplace.json     makes this repository a plugin marketplace
 plugin/                             the plugin; only this folder is installed
   .claude-plugin/plugin.json        name, version and description
+  LICENSE                           a copy of the one at the top, installed with the plugin
   skills/handoff/SKILL.md           the /handoff instructions
   skills/pickup/SKILL.md            the /pickup instructions
   hooks/hooks.json                  hook registration for the plugin

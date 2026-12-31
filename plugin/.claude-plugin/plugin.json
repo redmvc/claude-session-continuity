@@ -8,5 +8,6 @@
   },
   "homepage": "https://github.com/redmvc/claude-session-continuity",
   "repository": "https://github.com/redmvc/claude-session-continuity",
+  "license": "MIT",
   "keywords": ["handoff", "pickup", "session", "context", "compaction", "worklog"]
 }

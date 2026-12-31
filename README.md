@@ -104,6 +104,8 @@ The copies in `worklogs/<project>/history/` are whole worklogs, so they hold wha
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the repository layout, the tests and how releases are made. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
-## Credits
+## Credits and licence
 
 Adapted from session-continuity 0.6.4 by Glenn Willen, which is where the handoff and pickup commands, the worklogs and the compaction hold come from. The two files in `optional/` are adapted from notes Glenn wrote as well.
+
+Released under the [MIT licence](LICENSE).

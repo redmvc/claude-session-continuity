@@ -8,6 +8,7 @@ First version published on GitHub. The skills and the hook script are the same a
 
 ### Added
 
+- The MIT licence, with Glenn Willen's agreement.
 - Installation straight from GitHub.
 - Author, repository and keywords in the plugin manifest.
 - Automated tests on Windows, macOS and Linux, and automated releases.
