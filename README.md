@@ -21,7 +21,7 @@ claude plugin install session-continuity@session-continuity
 
 Then start a new session. The hooks need Python 3.8 or later and, on Windows, [Git for Windows](https://git-scm.com/downloads/win). Without them the two commands still work.
 
-[INSTALL.md](INSTALL.md) covers installing by hand (which gives the shorter command names `/handoff` and `/pickup`), checking that it works, updating and removing it. You can also give Claude that file and ask it to do the installation.
+[INSTALL.md](INSTALL.md) covers installing by hand, checking that it works, updating and removing it. You can also give Claude that file and ask it to do the installation.
 
 ## How you use it
 
@@ -32,7 +32,7 @@ Then start a new session. The hooks need Python 3.8 or later and, on Windows, [G
 
 You can ask for either step in plain words instead of typing the command. Neither runs on its own.
 
-Installed as a plugin, the full command names are `/session-continuity:handoff` and `/session-continuity:pickup`. This page uses the short names.
+Installed as a plugin, the commands appear in the menu as `/session-continuity:handoff` and `/session-continuity:pickup`. The short names work too, unless another command already uses them.
 
 ## What goes where
 

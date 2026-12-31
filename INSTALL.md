@@ -46,7 +46,7 @@ In the VS Code extension the same can be done from the dialog that `/plugins` op
 
 To install from a copy on disk instead, give the first command the path to this folder in place of `redmvc/claude-session-continuity`. Put the folder somewhere it can stay first, because the plugin may be read from there.
 
-The commands are then `/session-continuity:handoff` and `/session-continuity:pickup`.
+The commands are then `/handoff` and `/pickup`. If another command already uses one of those names, use the full name: `/session-continuity:handoff` or `/session-continuity:pickup`.
 
 ## Route B: by hand
 
