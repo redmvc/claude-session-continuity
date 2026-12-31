@@ -6,27 +6,27 @@ Installing changes the user's Claude Code setup for every project on the machine
 
 ## What has and has not been tested
 
-As of 2026-12-11, on Windows 11 with Git Bash and Python 3.12:
+As of 2026-12-31, on Windows 11 with Git Bash and Python 3.12:
 
-- Tested: the hook script's test suite; the hook command lines from `plugin/hooks/hooks.json`, run by hand under Git Bash; both manifests with `claude plugin validate`.
-- Not tested: installing as a plugin; macOS and Linux; Windows without Git Bash.
+- Tested: the hook script's test suite; both manifests with `claude plugin validate`; installing as a plugin from a local folder, with the session-start and prompt hooks firing.
+- In daily use since 0.7.0: the by-hand route, with the hooks firing in live sessions.
+- Not tested in a live session: macOS and Linux; Windows without Git Bash. The test suite is set up to run on macOS and Linux for every change on GitHub.
 
 So verify after installing (last section), and report anything that does not behave as described.
 
-The hook script's tests were run again for 0.8.0 (2026-12-28), on the same kind of machine. The by-hand route has been in daily use on Windows since 0.7.0, with the hooks firing in live sessions.
+## Updating
 
-## Updating from 0.7.0
+Route A: run `claude plugin marketplace update session-continuity`, then `claude plugin update session-continuity@session-continuity`, and start a new session.
 
-Route B: copy the two skill folders and `continuity_hooks.py` over the installed ones (route B, steps 1 to 3). `settings.json` needs no change. Worklogs written by 0.7.0 work as they are; they gain a `released` line at their next pickup or handoff.
+Route B: copy the two skill folders and `continuity_hooks.py` over the installed ones (route B, steps 1 to 3). `settings.json` has needed no change since 0.7.0. Worklogs written by 0.7.0 work as they are; they gain a `released` line at their next pickup or handoff.
 
 ## Before either route
 
-1. Put this folder somewhere it can stay. Route A installs from it in place.
-2. Check for Python 3.8 or later: `python --version`, and if that fails, `python3 --version`. On Windows, a `python` that only prints a pointer to the Microsoft Store is not an installed Python.
-3. Run the tests with whichever command worked:
+1. Check for Python 3.8 or later: `python --version`, and if that fails, `python3 --version`. On Windows, a `python` that only prints a pointer to the Microsoft Store is not an installed Python.
+2. If you have a copy of this repository, run the tests from its top folder with whichever command worked:
 
    ```
-   python plugin/hooks/test_continuity_hooks.py
+   python tests/test_continuity_hooks.py
    ```
 
    The last line must be `ALL TESTS PASSED`. The tests use a temporary folder and touch nothing under `~/.claude`.
@@ -35,18 +35,22 @@ No Python: the hooks cannot run. Install the skills only (route B, steps 1 and 2
 
 ## Route A: as a plugin
 
-Two commands in a terminal, with the real path to this folder:
+Two commands in a terminal:
 
 ```
-claude plugin marketplace add "/path/to/session-continuity"
-claude plugin install session-continuity@session-continuity-local --scope user
+claude plugin marketplace add redmvc/claude-session-continuity
+claude plugin install session-continuity@session-continuity --scope user
 ```
 
 In the VS Code extension the same can be done from the dialog that `/plugins` opens.
 
+To install from a copy on disk instead, give the first command the path to this folder in place of `redmvc/claude-session-continuity`. Put the folder somewhere it can stay first, because the plugin may be read from there.
+
 The commands are then `/session-continuity:handoff` and `/session-continuity:pickup`.
 
 ## Route B: by hand
+
+Download or clone this repository, then:
 
 1. Copy `plugin/skills/handoff/` to `~/.claude/skills/handoff/`.
 2. Copy `plugin/skills/pickup/` to `~/.claude/skills/pickup/`.
@@ -59,7 +63,7 @@ Use one route, not both, or every hook runs twice.
 
 ## Adjustments some machines need
 
-**Windows without Git Bash.** The hook commands use `||`, which Windows PowerShell 5.1 cannot parse. Replace each command with the form that runs no shell, using whichever Python command worked above. For route A, in `plugin/hooks/hooks.json` before installing:
+**Windows without Git Bash.** The hook commands use `||`, which Windows PowerShell 5.1 cannot parse. Replace each command with the form that runs no shell, using whichever Python command worked above. For route A, install from a copy on disk and edit its `plugin/hooks/hooks.json` before installing:
 
 ```json
 {
@@ -101,7 +105,7 @@ The context-fullness notice assumes a context size, since hooks are not told the
 
 ## Removing it
 
-- Route A: `claude plugin uninstall session-continuity@session-continuity-local`, then `claude plugin marketplace remove session-continuity-local`.
+- Route A: `claude plugin uninstall session-continuity@session-continuity`, then `claude plugin marketplace remove session-continuity`.
 - Route B: delete the two skill folders, delete `~/.claude/session-continuity/hooks/`, and remove from `~/.claude/settings.json` the five hook entries whose command mentions `continuity_hooks.py`.
 
 Worklogs stay in `~/.claude/session-continuity/worklogs/` either way. Delete that folder only if the user wants the saved work state gone.

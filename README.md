@@ -4,7 +4,24 @@ Hand work off to a fresh Claude Code session instead of compacting the old one.
 
 Compaction replaces a long conversation with a summary, and the summary drops detail. This package takes the other route: before the context runs out, the session writes what it knows to files, and a new session rebuilds from those files.
 
-Version 0.8.0. Adapted from session-continuity 0.6.4 by Glenn Willen. To install, see [INSTALL.md](INSTALL.md).
+## Install
+
+In a Claude Code session:
+
+```
+/plugin install session-continuity --marketplace redmvc/claude-session-continuity
+```
+
+On a Claude Code version older than 2.1.275, run these two commands in a terminal instead:
+
+```
+claude plugin marketplace add redmvc/claude-session-continuity
+claude plugin install session-continuity@session-continuity
+```
+
+Then start a new session. The hooks need Python 3.8 or later and, on Windows, [Git for Windows](https://git-scm.com/downloads/win). Without them the two commands still work.
+
+[INSTALL.md](INSTALL.md) covers installing by hand (which gives the shorter command names `/handoff` and `/pickup`), checking that it works, updating and removing it. You can also give Claude that file and ask it to do the installation.
 
 ## How you use it
 
@@ -15,7 +32,7 @@ Version 0.8.0. Adapted from session-continuity 0.6.4 by Glenn Willen. To install
 
 You can ask for either step in plain words instead of typing the command. Neither runs on its own.
 
-Installed as a plugin, the commands are `/session-continuity:handoff` and `/session-continuity:pickup`.
+Installed as a plugin, the full command names are `/session-continuity:handoff` and `/session-continuity:pickup`. This page uses the short names.
 
 ## What goes where
 
@@ -83,18 +100,10 @@ The copies in `worklogs/<project>/history/` are whole worklogs, so they hold wha
 - A session cannot start its successor. Opening the new session and running `/pickup` is a manual step.
 - The hooks can see that a handoff happened, not whether it was a good one.
 
-## Layout
+## Contributing
 
-```
-.claude-plugin/marketplace.json     lets Claude Code install ./plugin from this folder
-plugin/
-  .claude-plugin/plugin.json
-  skills/handoff/SKILL.md           the /handoff instructions
-  skills/pickup/SKILL.md            the /pickup instructions
-  hooks/hooks.json                  hook registration for the plugin
-  hooks/continuity_hooks.py         the hook script
-  hooks/test_continuity_hooks.py    its tests
-manual-install/settings-hooks.json  hook registration for a no-plugin install
-optional/rules/scratchpad-usage.md  a rule about temporary files
-optional/claude-notes-convention.md an in-project notes convention
-```
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the repository layout, the tests and how releases are made. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+## Credits
+
+Adapted from session-continuity 0.6.4 by Glenn Willen, which is where the handoff and pickup commands, the worklogs and the compaction hold come from. The two files in `optional/` are adapted from notes Glenn wrote as well.
